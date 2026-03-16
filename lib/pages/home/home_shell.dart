@@ -1,10 +1,63 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gor/route/router.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeShell extends StatelessWidget {
-  const HomeShell({super.key});
+  const HomeShell({super.key, required this.child});
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final path = GoRouterState.of(context).uri.path;
+    final pathIndex = path == '/'
+        ? 0
+        : path.startsWith('/projects')
+        ? 1
+        : path.startsWith('/team')
+        ? 2
+        : path.startsWith('/settings')
+        ? 3
+        : 0;
+
+    return Scaffold(
+      body: child,
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.white,
+        selectedItemColor: Colors.blue,
+        unselectedItemColor: Colors.blue,
+        currentIndex: pathIndex,
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              DashboardRoute().go(context);
+              break;
+            case 1:
+              ProjectsRoute().go(context);
+              break;
+            case 2:
+              TeamsRoute().go(context);
+              break;
+            case 3:
+              SettingsRoute().go(context);
+          }
+        },
+        items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home, size: 20),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.folder),
+            label: 'Projects',
+            activeIcon: Icon(Icons.folder_open),
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.group), label: 'Teams'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'Settings',
+          ),
+        ],
+      ),
+    );
   }
 }

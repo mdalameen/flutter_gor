@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gor/route/router.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
@@ -22,7 +23,12 @@ class OnboardingPage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ElevatedButton(onPressed: () {}, child: const Text('Continue')),
+            ElevatedButton(
+              onPressed: () {
+                DashboardRoute().go(context);
+              },
+              child: const Text('Continue'),
+            ),
           ],
         ),
       ),
