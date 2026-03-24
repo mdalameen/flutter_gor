@@ -14,7 +14,6 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'GoRouter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-
       routerConfig: GoRouter(routes: $appRoutes),
     );
   }

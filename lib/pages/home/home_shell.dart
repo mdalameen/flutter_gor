@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_gor/route/router.dart';
 import 'package:go_router/go_router.dart';
 
@@ -20,7 +21,7 @@ class HomeShell extends StatelessWidget {
         : 0;
 
     return Scaffold(
-      body: child,
+      body: child.animate().fadeIn(duration: 300.milliseconds),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
         selectedItemColor: Colors.blue,
