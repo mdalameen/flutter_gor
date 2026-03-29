@@ -69,7 +69,8 @@ class HomeShellRoute extends ShellRouteData {
   }
 }
 
-class DashboardRoute extends GoRouteData with $DashboardRoute {
+class DashboardRoute extends GoRouteData
+    with $DashboardRoute, NoTransitionPageMixinGoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const HomeDashboardPage();
@@ -82,7 +83,8 @@ class DashboardRoute extends GoRouteData with $DashboardRoute {
   }
 }
 
-class ProjectsRoute extends GoRouteData with $ProjectsRoute {
+class ProjectsRoute extends GoRouteData
+    with $ProjectsRoute, NoTransitionPageMixinGoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const ProjectsPage();
@@ -100,14 +102,16 @@ class ProjectDetailsRoute extends GoRouteData with $ProjectDetailsRoute {
   }
 }
 
-class TeamsRoute extends GoRouteData with $TeamsRoute {
+class TeamsRoute extends GoRouteData
+    with $TeamsRoute, NoTransitionPageMixinGoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const TeamsPage();
   }
 }
 
-class SettingsRoute extends GoRouteData with $SettingsRoute {
+class SettingsRoute extends GoRouteData
+    with $SettingsRoute, NoTransitionPageMixinGoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const SettingsPage();
@@ -146,5 +150,16 @@ class TeamMemberRoute extends GoRouteData with $TeamMemberRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return TeamMemberPage(userId: userId);
+  }
+}
+
+mixin NoTransitionPageMixinGoRouteData on GoRouteData {
+  @override
+  Page<void> buildPage(BuildContext context, GoRouterState state) {
+    return NoTransitionPage<void>(
+      key: state.pageKey,
+      name: state.name,
+      child: build(context, state),
+    );
   }
 }
